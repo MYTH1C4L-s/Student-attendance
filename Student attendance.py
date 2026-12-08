@@ -4,11 +4,6 @@ red = "\033[91m"
 green = "\033[92m"
 reset = "\033[0m"
 
-# name1 = input("Enter the first student's name: ")
-# while name1 == "":
-#     print("Name cannot be empty")
-#     name1 = input("Enter the first student's name: ")
-
 count = 0
 while count < 1 or count > 31:
     student_count = input("How many students are there (1-31): ")
@@ -19,7 +14,7 @@ while count < 1 or count > 31:
         if num_count < 1:
             print("Invalid, There must be at least 1 student")
         elif num_count >31:
-            print("Invalid, There must be less than 100 students")
+            print("Invalid, There must be  31 or less students")
         else:
             count = num_count
 
@@ -32,33 +27,30 @@ for i in range(count):
         print("Name cannot be empty, Please try again")
         student = input("Enter the name for the student " + str(i + 1) + ": ")
 
-att1 = -1
-while att1 < 0:
-    value = input("Enter the attendance for " + student + ": ")
+    att1 = -1
+    while att1 < 0:
+        value = input("Enter the attendance for " + student + ": ")
 
-    test = value.replace(".", "", 1)
-    if value == "" or value == "." or not test.isdigit():
-        print("Invalid please write numbers: ")
-    else:
-        num = float(value)
-        if num > 100:
-             print("Invalid, the number must be under 100")
-        elif num < 0:
-            print("Invalid, the number must be 0 or more")
-        else:
+        test = value.replace(".", "", 1)
+        if value == "" or value == "." or not test.isdigit():
+            print("Invalid please write numbers: ")
+        else:  
+            num = float(value)
+            if num > 100:
+                print("Invalid, the number must be under 100")
+            elif num < 0:
+                print("Invalid, the number must be 0 or more")
+            else:
                 att1 = num
 
+    names.append(student)
+    attendances.append(att1)
 
+print("Attendance for all the students")
 
+for i in range(count):
+    if attendances[i] < 80:
+        print(names[i] + ":", red + str(attendances[i]) + "% FLAGGED" + reset)
+    else:
+        print(names[i] + ":", green + str(attendances[i]) + "%" + reset)
 
-# print("Attendance for both students")
-
-# if att1 < 80:
-#     print(name1 + ":", red + str(att1) + "% FLAGGED" + reset)
-# else:
-#     print(name1 + ":", green + str(att1) + "%" + reset)
-
-# if att2 < 80:
-#   print(name2 + ":", red + str(att2) + "% FLAGGED" + reset)
-# else:
-#     print(name2 + ":", green + str(att2) + "%" + reset)
