@@ -4,11 +4,19 @@ red = "\033[91m"
 green = "\033[92m"
 reset = "\033[0m"
 
-name1 = input("Enter the first student's name: ")
-while name1 == "":
-    print("Name cannot be empty")
-    name1 = input("Enter the first student's name: ")
-
+count = 0
+while count < 1 or count > 100:
+    student_count = input("How many students are there (1-100): ")
+    if not student_count.isdigit():
+        print("Invalid, Please write numbers")
+    else:
+        num_count = int(student_count)
+        if num_count < 1:
+            print("Invalid, There must be at least 1 student")
+        elif num_count >100:
+            print("Invalid, There must be less than 100 students")
+        else:
+            count = num_count
 att1 = -1
 while att1 <0:
     value = input("Enter the attendance for " + name1 + ": ")
