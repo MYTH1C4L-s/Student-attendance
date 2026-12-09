@@ -1,4 +1,7 @@
 #This will calculate the student attendance and everyone below 80% will get flagged and be highlighted red with the other highlighted green
+import logging
+
+logging.basicConfig(filename="attendance.log", level=logging.INFO)
 
 red = "\033[91m"
 green = "\033[92m"
@@ -46,11 +49,18 @@ for i in range(count):
     names.append(student)
     attendances.append(att1)
 
-print("Attendance for all the students")
-
+print("\nAttendance for all the students")
+file = open("Attendance_results.txt", "w")
+file.write("Attendance for all the students\n")
 for i in range(count):
     if attendances[i] < 80:
         print(names[i] + ":", red + str(attendances[i]) + "% FLAGGED" + reset)
+        file.write(names[i] + ": " + str(attendances[i]) + "% Flagged\n")
     else:
         print(names[i] + ":", green + str(attendances[i]) + "%" + reset)
+        file.write(names[i] + ": " + str(attendances[i]) + "%\n")
+
+file.close()
+logging.info("saved the results for " + str(count) + " students")
+print("\nsaved to attendance_results.txt") 
 
