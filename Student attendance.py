@@ -16,6 +16,8 @@ while more_students == "yes" or more_students == "y":
         print("The name cannot be empty, please try again")
         student = input("Enter a student name: ")
 
+    names.append(student)
+
     more_students = input("Add another student? (yes/no): ")
     while more_students not in ("yes", "y", "no", "n"):
         print(("Invalid, Please type yes or no (y/n)"))
@@ -41,21 +43,22 @@ for i in range(len(names)):
             else:
                 att1 = num
 
-#     names.append(student)
-#     attendances.append(att1)
+    
+    attendances.append(att1)
 
-# print("\nAttendance for all the students")
-# file = open("Attendance_results.txt", "w")
-# file.write("Attendance for all the students\n")
-# for i in range(count):
-#     if attendances[i] < 80:
-#         print(names[i] + ":", red + str(attendances[i]) + "% FLAGGED" + reset)
-#         file.write(names[i] + ": " + str(attendances[i]) + "% Flagged\n")
-#     else:
-#         print(names[i] + ":", green + str(attendances[i]) + "%" + reset)
-#         file.write(names[i] + ": " + str(attendances[i]) + "%\n")
+print("\nAttendance for all the students")
+file = open("Attendance_results.txt", "w")
+file.write("Attendance for all the students\n")
 
-# file.close()
-# logging.info("saved the results for " + str(count) + " students")
-# print("\nsaved to attendance_results.txt") 
+for i in range(len(names)):
+    if attendances[i] < 80:
+        print(names[i] + ":", red + str(attendances[i]) + "% FLAGGED" + reset)
+        file.write(names[i] + ": " + str(attendances[i]) + "% Flagged\n")
+    else:
+        print(names[i] + ":", green + str(attendances[i]) + "%" + reset)
+        file.write(names[i] + ": " + str(attendances[i]) + "%\n")
+
+file.close()
+logging.info("saved the results for " + str(len(names)) + " students")
+print("\nsaved to attendance_results.txt") 
 
