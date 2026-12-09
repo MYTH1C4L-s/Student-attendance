@@ -7,53 +7,39 @@ red = "\033[91m"
 green = "\033[92m"
 reset = "\033[0m"
 
-more = "yes"
-while more == "yes" or more == "y":
+names = []
+more_students = "yes"
+
+while more_students == "yes" or more_students == "y":
     student = input("Enter a student name: ")
     while student == "":
         print("The name cannot be empty, please try again")
         student = input("Enter a student name: ")
 
-    
+    more_students = input("Add another student? (yes/no): ")
+    while more_students not in ("yes", "y", "no", "n"):
+        print(("Invalid, Please type yes or no (y/n)"))
+        more_students = input("Add another student? (yes/no): ")
 
-# count = 0
-# while count < 1 or count > 31:
-#     student_count = input("How many students are there (1-31): ")
-#     if not student_count.isdigit():
-#         print("Invalid, Please write numbers")
-#     else:
-#         num_count = int(student_count)
-#         if num_count < 1:
-#             print("Invalid, There must be at least 1 student")
-#         elif num_count >31:
-#             print("Invalid, There must be  31 or less students")
-#         else:
-#             count = num_count
 
-# names = []
-# attendances = []
+attendances = []
 
-# for i in range(count):
-#     student = input("Enter the name for the student " + str(i + 1) + ": ")
-#     while student == "":
-#         print("Name cannot be empty, Please try again")
-#         student = input("Enter the name for the student " + str(i + 1) + ": ")
+for i in range(len(names)):
+    att1 = -1
+    while att1 < 0:
+        value = input("Enter the attendance for " + names[i] + ": ")
 
-#     att1 = -1
-#     while att1 < 0:
-#         value = input("Enter the attendance for " + student + ": ")
-
-#         test = value.replace(".", "", 1)
-#         if value == "" or value == "." or not test.isdigit():
-#             print("Invalid please write numbers: ")
-#         else:  
-#             num = float(value)
-#             if num > 100:
-#                 print("Invalid, the number must be under 100")
-#             elif num < 0:
-#                 print("Invalid, the number must be 0 or more")
-#             else:
-#                 att1 = num
+        test = value.replace(".", "", 1)
+        if value == "" or value == "." or not test.isdigit():
+            print("Invalid please write numbers: ")
+        else:  
+            num = float(value)
+            if num > 100:
+                print("Invalid, the number must be under 100")
+            elif num < 0:
+                print("Invalid, the number must be 0 or more")
+            else:
+                att1 = num
 
 #     names.append(student)
 #     attendances.append(att1)
